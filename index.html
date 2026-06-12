@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Prophétesse Rosy | Reine Vierge | Prière & Élégance</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #000000;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --gold: #D4AF37;
+      --gold-dark: #B38F2C;
+      --gold-light: #F5E18B;
+      --white: #FFFFFF;
+      --black: #000000;
+      --gray-soft: #111111;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Header */
+    header {
+      background-color: #000000;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 1.25rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 600;
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 1px;
+    }
+
+    .logo .gold {
+      color: var(--gold);
+    }
+
+    .logo small {
+      font-size: 0.8rem;
+      color: #aaa;
+      display: block;
+      letter-spacing: 2px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    /* Sections */
+    section {
+      padding: 5rem 0;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 600;
+      font-family: 'Cormorant Garamond', serif;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .hero .crown {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 3.8rem;
+      font-weight: 700;
+      font-family: 'Cormorant Garamond', serif;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h1 .gold {
+      color: var(--gold);
+    }
+
+    .hero .subtitle {
+      font-size: 1.2rem;
+      color: #ccc;
+      font-style: italic;
+      margin-bottom: 2rem;
+    }
+
+    /* Horaires de prière */
+    .prayer-card {
+      background: #0c0c0c;
+      border-radius: 28px;
+      padding: 2.5rem;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      text-align: center;
+    }
+
+    .prayer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .prayer-time {
+      background: #000000;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 20px;
+      padding: 1.8rem;
+      transition: all 0.3s;
+    }
+
+    .prayer-time:hover {
+      border-color: var(--gold);
+      transform: translateY(-5px);
+    }
+
+    .prayer-time .region {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      font-family: 'Cormorant Garamond', serif;
+      margin-bottom: 1rem;
+    }
+
+    .prayer-time .hour {
+      font-size: 3rem;
+      font-weight: 700;
+      color: white;
+      margin: 0.5rem 0;
+    }
+
+    .prayer-time .note {
+      font-size: 0.85rem;
+      color: #aaa;
+    }
+
+    .daily-tag {
+      font-size: 1rem;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+
+    /* Social & Contact */
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+
+    .social-btn {
+      background: transparent;
+      border: 1px solid var(--gold);
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .social-btn:hover {
+      background: var(--gold);
+      color: black;
+      transform: translateY(-3px);
+    }
+
+    .contact-phone {
+      background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+      border-radius: 60px;
+      padding: 1rem 2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      margin-top: 1rem;
+    }
+
+    .contact-phone .gold {
+      color: var(--gold);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: black;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-dark);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      background: #020202;
+      padding: 2rem 0;
+      text-align: center;
+      color: #888;
+      font-size: 0.85rem;
+    }
+
+    footer .gold {
+      color: var(--gold);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      .prayer-time .hour {
+        font-size: 2.2rem;
+      }
+      .header-flex {
+        flex-direction: column;
+      }
+      nav ul {
+        gap: 1.2rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .contact-phone {
+        font-size: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+      .lien-clignotant {
+  animation: clignote 1.2s infinite;
+  color: #ffcc00; /* couleur dorée pour attirer l'œil */
+  font-weight: bold;
+}
+
+@keyframes clignote {
+  0% { opacity: 1; }
+  50% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+
+
+    
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-flex">
+    <div class="logo">
+      PROPHÉTESSE ROSY<br>
+      <small>✧ REINE VIERGE ✧</small>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#prieres">Horaires</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#ecommerce"class="lien-clignotant">Objets d'Élévation</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="accueil" class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="crown">👑</div>
+        <h1>PROPHÉTESSE <span class="gold">ROSY</span><br>REINE VIERGE</h1>
+        <div class="subtitle">« La prière est la clé de la délivrance »</div>
+        <a href="#prieres" class="btn btn-primary">✨ Voir les séances de prière ✨</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SÉANCES DE PRIÈRE -->
+  <section id="prieres">
+    <div class="container">
+      <h2 class="section-title">📿 Séances de prière</h2>
+      <div class="prayer-card">
+        <div class="daily-tag">⚜️ TOUS LES JOURS ⚜️</div>
+        <div class="prayer-grid">
+          <div class="prayer-time">
+            <div class="region">🇪🇺 EUROPE</div>
+            <div class="hour">5H</div>
+            <div class="note">(heure locale)</div>
+          </div>
+          <div class="prayer-time">
+            <div class="region">🌍 AFRIQUE</div>
+            <div class="hour">4H</div>
+            <div class="note">(heure locale)</div>
+          </div>
+          <div class="prayer-time">
+            <div class="region">🇺🇸🇨🇦 USA & CANADA</div>
+            <div class="hour">22H</div>
+            <div class="note">(heure locale)</div>
+          </div>
+        </div>
+        <p style="margin-top: 1rem; color: #bbb; font-style: italic;">Joignez-vous en prière, où que vous soyez ✨</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RÉSEAUX & CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">📢 Suivez & Contact</h2>
+      <div style="text-align: center;">
+        <div class="social-links">
+          <a href="https://www.tiktok.com/@prophétesserose" class="social-btn" target="_blank">📱 TikTok : prophétesse Rosy</a>
+          <a href="https://www.youtube.com/@prophétesserose" class="social-btn" target="_blank">▶️ YouTube : prophétesse Rosy</a>
+        </div>
+        <div class="contact-phone">
+          <span>📞 CONTACT DIRECT :</span>
+          <span class="gold">0039 320 037 4288</span>
+        </div>
+        <p style="margin-top: 2rem; font-size: 0.9rem; color: #aaa;">Appel, WhatsApp ou SMS — Une équipe disponible pour vous bénir</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 — <span class="gold">Prophétesse Rosy</span> — Reine Vierge</p>
+    <p style="margin-top: 0.4rem;">Prières quotidiennes • Noir, Or & Blanc • Élégance spirituelle</p>
+  </div>
+</footer>
+
+<script>
+  // Navigation fluide
+  document.querySelectorAll('nav a, .btn-primary[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const hash = this.getAttribute('href');
+      if (hash && hash.startsWith('#') && hash !== '#') {
+        e.preventDefault();
+        const target = document.querySelector(hash);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          history.pushState(null, null, hash);
+        }
+      }
+    });
+  });
+</script>
+</body>
+</html>
