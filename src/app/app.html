@@ -1,0 +1,103 @@
+<div>
+  <header>
+  <div class="container header-flex">
+    <div class="logo">
+      PROPHÉTESSE ROSY<br>
+      <small>✧ REINE VIERGE ✧</small>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#prieres">Horaires</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#ecommerce"class="lien-clignotant">Objets d'Élévation</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="accueil" class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="crown">👑</div>
+        <h1>PROPHÉTESSE <span class="gold">ROSY</span><br>REINE VIERGE</h1>
+        <div class="subtitle">« La prière est la clé de la délivrance »</div>
+        <a href="#prieres" class="btn btn-primary">✨ Voir les séances de prière ✨</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SÉANCES DE PRIÈRE -->
+  <section id="prieres">
+    <div class="container">
+      <h2 class="section-title">📿 Séances de prière</h2>
+      <div class="prayer-card">
+        <div class="daily-tag">⚜️ TOUS LES JOURS ⚜️</div>
+        <div class="prayer-grid">
+          <div class="prayer-time">
+            <div class="region">🇪🇺 EUROPE</div>
+            <div class="hour">5H</div>
+            <div class="note">(heure locale)</div>
+          </div>
+          <div class="prayer-time">
+            <div class="region">🌍 AFRIQUE</div>
+            <div class="hour">4H</div>
+            <div class="note">(heure locale)</div>
+          </div>
+          <div class="prayer-time">
+            <div class="region">🇺🇸🇨🇦 USA & CANADA</div>
+            <div class="hour">22H</div>
+            <div class="note">(heure locale)</div>
+          </div>
+        </div>
+        <p style="margin-top: 1rem; color: #bbb; font-style: italic;">Joignez-vous en prière, où que vous soyez ✨</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RÉSEAUX & CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">📢 Suivez & Contact</h2>
+      <div style="text-align: center;">
+        <div class="social-links">
+          <a href="https://www.tiktok.com/@prophétesserose" class="social-btn" target="_blank">📱 TikTok : prophétesse Rosy</a>
+          <a href="https://www.youtube.com/@prophétesserose" class="social-btn" target="_blank">▶️ YouTube : prophétesse Rosy</a>
+        </div>
+        <div class="contact-phone">
+          <span>📞 CONTACT DIRECT :</span>
+          <span class="gold">0039 320 037 4288</span>
+        </div>
+        <p style="margin-top: 2rem; font-size: 0.9rem; color: #aaa;">Appel, WhatsApp ou SMS — Une équipe disponible pour vous bénir</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 — <span class="gold">Prophétesse Rosy</span> — Reine Vierge</p>
+    <p style="margin-top: 0.4rem;">Prières quotidiennes • Noir, Or & Blanc • Élégance spirituelle</p>
+  </div>
+</footer>
+
+<script>
+  // Navigation fluide
+  document.querySelectorAll('nav a, .btn-primary[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const hash = this.getAttribute('href');
+      if (hash && hash.startsWith('#') && hash !== '#') {
+        e.preventDefault();
+        const target = document.querySelector(hash);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          history.pushState(null, null, hash);
+        }
+      }
+    });
+  });
+</script>
+</div>
+<router-outlet />

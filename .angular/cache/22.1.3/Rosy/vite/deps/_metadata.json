@@ -1,0 +1,36 @@
+{
+  "hash": "0e632bb2",
+  "configHash": "fd44ae3d",
+  "lockfileHash": "3439c29b",
+  "browserHash": "e7a26908",
+  "optimized": {
+    "@angular/core": {
+      "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "4123dad4",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "cc092ad3",
+      "needsInterop": false
+    },
+    "@angular/router": {
+      "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
+      "file": "@angular_router.js",
+      "fileHash": "cd64de9d",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "core-l1vVDnYc": {
+      "file": "core-l1vVDnYc.js",
+      "isDynamicEntry": false
+    },
+    "platform-browser-DZ9b1dko": {
+      "file": "platform-browser-DZ9b1dko.js",
+      "isDynamicEntry": false
+    }
+  }
+}
