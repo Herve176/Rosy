@@ -1,0 +1,72 @@
+<div class="shop-page">
+  <header class="shop-header">
+    <a class="shop-brand" routerLink="/" aria-label="Retour à l'accueil">
+      PROPHÉTESSE ROSY
+      <span>✧ REINE VIERGE ✧</span>
+    </a>
+    <nav class="shop-actions" aria-label="Navigation de la boutique">
+      <a class="home-link" routerLink="/">Accueil</a>
+      <a class="cart-link" routerLink="/panier" aria-label="Voir le panier">
+        Panier <span>{{ cart.itemCount() }}</span>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="shop-intro">
+      <p class="eyebrow">OBJETS D'ÉLÉVATION</p>
+      <h1>Des objets pour <span>nourrir votre foi</span></h1>
+      <p class="intro-copy">
+        Découvrez une sélection d'articles pour accompagner vos moments de prière,
+        de méditation et de recueillement.
+      </p>
+    </section>
+
+    <section class="catalogue" aria-labelledby="catalogue-title">
+      <div class="catalogue-heading">
+        <div>
+          <p class="eyebrow">LA BOUTIQUE</p>
+          <h2 id="catalogue-title">Notre sélection</h2>
+        </div>
+        <p class="catalogue-note">Prix et disponibilités sur demande</p>
+      </div>
+
+      <div class="product-grid">
+        @for (product of products; track product.id) {
+          <article class="product-card">
+            <div class="product-art" [class]="product.artClass" aria-hidden="true">
+              <span>{{ product.icon }}</span>
+              <span class="art-caption">{{ product.category }}</span>
+            </div>
+            <div class="product-info">
+              <p class="product-category">{{ product.category }}</p>
+              <h3>{{ product.name }}</h3>
+              <p class="product-description">{{ product.description }}</p>
+              <button
+                class="product-link"
+                type="button"
+                (click)="cart.addProduct(product)"
+                [attr.aria-label]="'Ajouter ' + product.name + ' au panier'"
+              >
+                Ajouter au panier
+                <span aria-hidden="true">+</span>
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="shop-contact">
+      <span class="contact-symbol" aria-hidden="true">✧</span>
+      <h2>Une question sur un article ?</h2>
+      <p>Contactez-nous pour connaître les détails et les disponibilités.</p>
+      <a routerLink="/panier">Voir le panier ({{ cart.itemCount() }})</a>
+    </section>
+  </main>
+
+  <footer class="shop-footer">
+    <p>© 2026 — Prophétesse Rosy — Reine Vierge</p>
+    <a routerLink="/">Retour au site</a>
+  </footer>
+</div>
