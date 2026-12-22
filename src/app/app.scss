@@ -313,3 +313,104 @@
   50% { opacity: 0.3; }
   100% { opacity: 1; }
 }
+
+.shop-page .product-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  isolation: isolate;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(255, 239, 177, 0.4);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f3dc83, #c49a2e);
+  box-shadow: 0 5px 16px rgba(212, 175, 55, 0.17);
+  color: #17130a;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.shop-page .product-link::before {
+  position: absolute;
+  z-index: 0;
+  inset: -120%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.75), transparent 58%);
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.1);
+}
+
+.shop-page .product-link span {
+  position: relative;
+  z-index: 1;
+}
+
+.shop-page .product-link .product-link-icon {
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(68, 48, 4, 0.12);
+  font-size: 1.1rem;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.shop-page .product-link:hover {
+  box-shadow: 0 8px 22px rgba(212, 175, 55, 0.28);
+  transform: translateY(-2px);
+}
+
+.shop-page .product-link:hover .product-link-icon {
+  background: rgba(68, 48, 4, 0.2);
+  transform: scale(1.08);
+}
+
+.shop-page .product-link:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.shop-page .product-link:focus-visible {
+  outline: 2px solid #fff2bd;
+  outline-offset: 3px;
+}
+
+.shop-page .product-link.is-added {
+  animation: add-button-pop 360ms ease-out;
+  background: linear-gradient(135deg, #f8e9ae, #d4af37);
+}
+
+.shop-page .product-link.is-added::before {
+  animation: add-product-splash 750ms ease-out;
+}
+
+.shop-page .product-link.is-added .product-link-icon {
+  background: rgba(30, 71, 35, 0.14);
+}
+
+@keyframes add-product-splash {
+  0% { opacity: 0.9; transform: scale(0.1); }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+
+@keyframes add-button-pop {
+  45% { transform: scale(1.035); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-page .product-link,
+  .shop-page .product-link::before,
+  .shop-page .product-link .product-link-icon {
+    animation: none;
+    transition: none;
+  }
+}

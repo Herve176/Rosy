@@ -45,11 +45,17 @@
               <button
                 class="product-link"
                 type="button"
-                (click)="cart.addProduct(product)"
-                [attr.aria-label]="'Ajouter ' + product.name + ' au panier'"
+                [class.is-added]="addedProductId() === product.id"
+                (click)="addToCart(product)"
+                [attr.aria-label]="
+                  (addedProductId() === product.id ? 'Ajouté au panier : ' : 'Ajouter au panier : ') +
+                  product.name
+                "
               >
-                Ajouter au panier
-                <span aria-hidden="true">+</span>
+                <span>{{ addedProductId() === product.id ? 'Ajouté au panier' : 'Ajouter au panier' }}</span>
+                <span class="product-link-icon" aria-hidden="true">
+                  {{ addedProductId() === product.id ? '✓' : '+' }}
+                </span>
               </button>
             </div>
           </article>
