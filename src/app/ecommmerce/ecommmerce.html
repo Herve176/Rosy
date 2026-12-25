@@ -5,6 +5,9 @@
       <span>✧ REINE VIERGE ✧</span>
     </a>
     <nav class="shop-actions" aria-label="Navigation de la boutique">
+      <a class="account-link" [routerLink]="auth.user()?'/compte':'/connexion'"
+        >{{auth.user()?'Mon compte':'Connexion'}}</a
+      >
       <a class="home-link" routerLink="/">Accueil</a>
       <a class="cart-link" routerLink="/panier" aria-live="polite">
         Panier <span>{{ cart.itemCount() }}</span>
@@ -13,6 +16,7 @@
   </header>
 
   <main>
+    @if(!detail()){
     <section class="shop-intro">
       <p class="eyebrow">LA BOUTIQUE ROSY</p>
       <h1>Objets de <span>prière</span></h1>
@@ -22,7 +26,11 @@
       </p>
     </section>
 
-    <section class="catalogue" aria-labelledby="catalogue-title">
+    }
+    <section class="catalogue" [class.detail]="detail()" aria-label="Catalogue">
+      @if(detail()){<a class="back" routerLink="/ecommerce"
+        >← Retour à la boutique</a
+      >}@else{
       <div class="catalogue-heading">
         <div>
           <p class="eyebrow">COLLECTION</p>
@@ -37,12 +45,13 @@
         />
       </div>
 
+      }
       <div role="status">
         @if (state() === 'loading') {
-        <p class="notice">Chargement de la collection…</p>
+        <p class="notice">Chargement…</p>
         } @else if (state() === 'offline') {
         <p class="notice">
-          Catalogue en ligne indisponible. Voici notre sélection indicative.
+          {{message()}}
           <button type="button" (click)="refresh()">Réessayer</button>
         </p>
         } @else if (!products().length) {
@@ -71,7 +80,15 @@
           </div>
           <div class="product-info">
             <p class="product-category">{{ product.category }}</p>
-            <h3>{{ product.name }}</h3>
+            @if(detail()){
+            <h1>{{product.name}}</h1>
+            }@else{
+            <h3>
+              <a [routerLink]="['/ecommerce',product.id]"
+                >{{product.name}} <span aria-hidden="true">↗</span></a
+              >
+            </h3>
+            }
             <p class="product-description">{{ product.description }}</p>
             <strong>{{ product.price ?? 'Prix sur demande' }}</strong>
             <button

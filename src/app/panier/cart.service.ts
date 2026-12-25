@@ -25,6 +25,7 @@ function restoreCart(): CartItem[] {
         Number.isSafeInteger(quantity) &&
         quantity > 0 &&
         typeof product?.id === 'string' &&
+        /^[1-9][0-9]*$/.test(product.id) &&
         typeof product.name === 'string' &&
         typeof product.icon === 'string' &&
         typeof product.category === 'string' &&

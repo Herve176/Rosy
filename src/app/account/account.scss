@@ -1,0 +1,63 @@
+main {
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at top, #392d1b, #100f0d 75%);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+section {
+  width: min(100%, 27rem);
+  min-width: 0;
+  background: #fffcf6;
+  color: #242019;
+  padding: clamp(1.25rem, 5vw, 2.5rem);
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font:
+    2.4rem Georgia,
+    serif;
+  margin: 0.7rem 0 1.5rem;
+}
+.brand {
+  color: #816119;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  margin-top: 2rem;
+}
+p,
+label,
+a {
+  font-size: 0.92rem;
+  margin-top: 1rem;
+}
+a {
+  color: #664a0b;
+}
+input:not([type='checkbox']),
+button {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.8rem;
+  border: 1px solid #ad9f82;
+  border-radius: 0.5rem;
+  font: inherit;
+}
+label {
+  display: block;
+}
+button {
+  margin-top: 1.4rem;
+  background: #231f18;
+  color: #ffdf80;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.7;
+}
+small,
+[role='alert'] {
+  color: #912f17;
+}

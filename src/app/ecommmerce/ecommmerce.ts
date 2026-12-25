@@ -1,3 +1,6 @@
+import { Auth } from '../account/auth';
+import { apiError } from '../api-error';
+import { Subscription, map } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Catalogue } from './catalogue';
 import {
@@ -9,9 +12,9 @@ import {
   OnDestroy,
   signal,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CartService } from '../panier/cart.service';
-import { SPIRITUAL_PRODUCTS, type SpiritualProduct } from './products';
+import { type SpiritualProduct } from './products';
 
 @Component({
   selector: 'app-ecommmerce',
@@ -34,25 +37,49 @@ export class Ecommmerce implements OnDestroy {
     );
   });
 
+  readonly auth = inject(Auth);
+  private readonly route = inject(ActivatedRoute);
+  readonly detail = signal(this.route.snapshot.paramMap.get('id'));
+  readonly message = signal('');
+  private request?: Subscription;
+
   constructor() {
-    afterNextRender(() => this.refresh());
+    afterNextRender(() =>
+      this.route.paramMap
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe((params) => {
+          this.detail.set(params.get('id'));
+          this.refresh();
+        }),
+    );
   }
 
   protected refresh(): void {
+    this.request?.unsubscribe();
+    this.products.set([]);
     this.state.set('loading');
-    this.catalogue
-      .load()
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: (products) => {
-          this.products.set(products);
-          this.state.set('ready');
-        },
-        error: () => {
-          this.products.set(SPIRITUAL_PRODUCTS);
-          this.state.set('offline');
-        },
-      });
+    const id = this.detail();
+    if (
+      id !== null &&
+      (!/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(Number(id)))
+    ) {
+      this.message.set('Article introuvable.');
+      this.state.set('offline');
+      return;
+    }
+    const source = id
+      ? this.catalogue.get(id).pipe(map((item) => [item]))
+      : this.catalogue.load();
+    this.request = source.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: (products) => {
+        this.products.set(products);
+        this.state.set('ready');
+      },
+      error: (err) => {
+        this.message.set(apiError(err));
+        this.state.set('offline');
+      },
+    });
   }
   protected readonly cart = inject(CartService);
   protected readonly addedProductId = signal<string | null>(null);

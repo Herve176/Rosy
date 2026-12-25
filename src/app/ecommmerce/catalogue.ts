@@ -1,9 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { map } from 'rxjs';
-import { SpiritualProduct } from './products';
+import { Article, SpiritualProduct } from './products';
 
-export const API_URL = 'https://rosy.douxtelecom.com/api';
+import { environment } from '../../environments/environment';
+export const API_URL = environment.apiUrl;
 
 function imageUrl(value: unknown): string | undefined {
   if (typeof value !== 'string' || !value.trim()) return;
@@ -16,43 +17,31 @@ function imageUrl(value: unknown): string | undefined {
   return undefined;
 }
 
-function parseArticles(data: unknown): SpiritualProduct[] {
-  if (!Array.isArray(data)) throw new Error('Invalid catalogue');
-  const ids = new Set<number>();
-  return data.map((article) => {
-    if (
-      !Number.isSafeInteger(article?.id) ||
-      article.id <= 0 ||
-      ids.has(article.id) ||
-      typeof article.name !== 'string' ||
-      !article.name.trim() ||
-      typeof article.description !== 'string'
-    )
-      throw new Error('Invalid article');
-    ids.add(article.id);
-    // The API has no currency field. Only show a price when its currency is known.
-    const amount = String(article.price);
-    const price =
-      /^\d+(\.\d{1,2})?$/.test(amount) &&
-      /^[A-Z]{3}$/.test(article.currency ?? '')
-        ? new Intl.NumberFormat('fr-FR', {
-            style: 'currency',
-            currency: article.currency,
-          }).format(Number(amount))
-        : undefined;
-    return {
-      id: String(article.id),
-      name: article.name.trim(),
-      description: article.description,
-      category:
-        typeof article.category === 'string'
-          ? article.category
-          : 'Boutique Rosy',
-      icon: '✧',
-      imageUrl: imageUrl(article.image_url),
-      price,
-    };
-  });
+const formatter = new Intl.NumberFormat('fr-FR', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
+function product(article: Article): SpiritualProduct {
+  if (
+    !Number.isSafeInteger(article?.id) ||
+    article.id <= 0 ||
+    typeof article.name !== 'string' ||
+    !article.name.trim() ||
+    typeof article.description !== 'string' ||
+    typeof article.price !== 'string' ||
+    !/^\d+(\.\d{1,2})?$/.test(article.price)
+  )
+    throw new Error('Invalid article');
+  return {
+    id: String(article.id),
+    name: article.name.trim(),
+    description: article.description,
+    category: 'Boutique Rosy',
+    icon: '✧',
+    imageUrl: imageUrl(article.image_url),
+    price: formatter.format(Number(article.price)),
+  };
 }
 
 @Injectable({ providedIn: 'root' })
@@ -60,7 +49,26 @@ export class Catalogue {
   private readonly http = inject(HttpClient);
   load() {
     return this.http
-      .get<unknown>(API_URL + '/articles', { timeout: 7000 })
-      .pipe(map(parseArticles));
+      .get<Article[]>(API_URL + '/articles', { timeout: 10000 })
+      .pipe(
+        map((items) => {
+          if (!Array.isArray(items)) throw new Error('Invalid catalogue');
+          const products = items.map(product);
+          if (new Set(products.map((item) => item.id)).size !== products.length)
+            throw new Error('Duplicate article');
+          return products;
+        }),
+      );
+  }
+  get(id: string) {
+    return this.http
+      .get<Article>(API_URL + '/articles/' + id, { timeout: 10000 })
+      .pipe(
+        map((item) => {
+          const result = product(item);
+          if (result.id !== id) throw new Error('Wrong article');
+          return result;
+        }),
+      );
   }
 }

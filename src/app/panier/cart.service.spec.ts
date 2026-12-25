@@ -1,6 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import { CartService } from './cart.service';
-import { SPIRITUAL_PRODUCTS } from '../ecommmerce/products';
+const sample = {
+  id: '1',
+  name: 'Huile',
+  category: 'Rosy',
+  description: 'Flacon',
+  icon: '✧',
+};
 
 describe('CartService', () => {
   beforeEach(() => {
@@ -10,7 +16,7 @@ describe('CartService', () => {
   });
 
   it('restores quantities across sessions', () => {
-    TestBed.inject(CartService).addProduct(SPIRITUAL_PRODUCTS[1]);
+    TestBed.inject(CartService).addProduct(sample);
     TestBed.tick();
     TestBed.resetTestingModule();
     const restored = TestBed.inject(CartService);
@@ -20,7 +26,7 @@ describe('CartService', () => {
 
   it('adds products and increments the quantity of an existing product', () => {
     const cart = TestBed.inject(CartService);
-    const product = SPIRITUAL_PRODUCTS[0];
+    const product = sample;
 
     cart.addProduct(product);
     cart.addProduct(product);
@@ -31,7 +37,7 @@ describe('CartService', () => {
 
   it('removes a product when its quantity is decreased to zero', () => {
     const cart = TestBed.inject(CartService);
-    const product = SPIRITUAL_PRODUCTS[0];
+    const product = sample;
 
     cart.addProduct(product);
     cart.decreaseProduct(product.id);

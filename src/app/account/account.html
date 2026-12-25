@@ -1,0 +1,53 @@
+<main>
+  <section>
+    <a routerLink="/ecommerce">← Retour à la boutique</a>
+    <p class="brand">✧ PROPHÉTESSE ROSY</p>
+    @if(auth.user();as user){
+    <h1>Mon compte</h1>
+    <p>{{user.name}}<br />{{user.email}}</p>
+    @if(busy()){
+    <p role="status">Veuillez patienter…</p>
+    } @if(message()){<button (click)="refresh()" [disabled]="busy()">
+      Réessayer</button
+    >}
+    <button (click)="logout()" [disabled]="busy()">Me déconnecter</button>
+    }@else{
+    <h1>Connexion</h1>
+    @if(auth.expired() && !message()){
+    <p role="alert">Votre session a expiré. Reconnectez-vous.</p>
+    }
+    <form (ngSubmit)="submit()" ngNativeValidate>
+      <label
+        >Adresse e-mail<input
+          name="email"
+          type="email"
+          autocomplete="username"
+          required
+          [(ngModel)]="email"
+          aria-describedby="email-error"
+      /></label>
+      <small id="email-error">{{fields().email}}</small>
+      <label
+        >Mot de passe<input
+          name="password"
+          [type]="visible?'text':'password'"
+          autocomplete="current-password"
+          required
+          [(ngModel)]="password"
+          aria-describedby="password-error"
+      /></label>
+      <small id="password-error">{{fields().password}}</small>
+      <label
+        ><input type="checkbox" name="visible" [(ngModel)]="visible" /> Afficher
+        le mot de passe</label
+      >
+      <button [disabled]="busy()">
+        {{busy()?'Connexion en cours…':'Me connecter'}}
+      </button>
+    </form>
+    <p>Votre panier reste accessible sans connexion.</p>
+    } @if(message()){
+    <p role="alert">{{message()}}</p>
+    }
+  </section>
+</main>

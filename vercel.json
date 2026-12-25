@@ -1,0 +1,10 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/Rosy/browser",
+  "rewrites": [
+    { "source": "/ecommerce/:id", "destination": "/index.csr.html" },
+    { "source": "/compte", "destination": "/index.csr.html" },
+    { "source": "/connexion", "destination": "/index.csr.html" }
+  ]
+}

@@ -1,59 +1,38 @@
-# Rosy
+# Rosy customer storefront
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.3.
+French Angular 22 storefront for Prophétesse Rosy. This repository deploys independently of the admin dashboard and Rust API.
 
-## Development server
+## Local development
 
-To start a local development server, run:
+Use Node 22.23.5 or a compatible Node release and npm. From the repository root run
 
-```bash
-ng serve
+```sh
+npm ci
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open http://localhost:4200/ecommerce. Both environments use the live catalogue by default. Change `apiUrl` in `src/environments/environment.development.ts` for development or `src/environments/environment.ts` for production. Use the complete HTTPS API root including `/api` with no trailing slash. Angular selects the development file through `angular.json`. These settings are public. Keep credentials and Cloudflare secrets out of both files.
 
-## Code scaffolding
+## Customer flows
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- `/ecommerce` reads `GET /articles`. Search matches accents interchangeably. Select a product to open `/ecommerce/:id`, which reads `GET /articles/{id}` independently. Retry is available on errors. No sample catalogue is substituted.
+- Prices arrive as decimal strings. The store displays two decimal places using French separators. The API supplies no currency code. Confirm the store currency before adding a symbol. Missing or broken images fall back to a decorative placeholder.
+- `/panier` stores the guest selection in local storage on this browser. Old sample entries with nonnumeric IDs are discarded. Saved descriptions and prices reflect the selection at the time it was added. WhatsApp opens a draft for price and availability confirmation. No order or payment is submitted.
+- `/connexion` uses `POST /login`. The protected `/compte` page reads `GET /users/me`. Sign out with `POST /logout`. Tokens are held in memory and sent only to the configured profile and logout endpoints. Reloading clears local authentication. Sign out before leaving to revoke the token on the server. If logout fails the browser clears its session and reports that revocation could not be confirmed.
+- Registration, cart synchronization, orders, payments and administration are outside this client integration. No Cloudflare Access credentials are needed.
 
-```bash
-ng generate component component-name
+## Verification
+
+```sh
+npm test -- --watch=false
+npm run build
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The automated HTTP tests use mocks. There is no configured lint target. For a browser check, refresh a product detail URL, add it to the cart, and reload the cart. Visit `/compte` as a guest to check redirection. Use an existing customer account for manual sign-in and logout.
 
-```bash
-ng generate --help
-```
+## Vercel
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. Import the storefront repository as its own project. Use the repository root, the Other preset, Node 22.x and npm. The checked-in `vercel.json` selects `npm run build` and `dist/Rosy/browser`.
+2. Deploy a preview. The homepage, boutique and cart are prerendered. The product detail and account routes use rewrites to Angular's `index.csr.html`. This static configuration does not run the Express server.
+3. Open and refresh `/ecommerce`, `/ecommerce/1` (or another current ID), `/panier`, `/connexion` and `/compte` in the preview. Check that the catalogue request returns JSON. An HTML challenge or redirect from the API needs review at the gateway.
+4. After verification, attach `shop.douxtelecom.com` to this project and follow the DNS instructions Vercel displays. Keep the API hostname separate. If the backend later restricts origins, include the production storefront and any permitted development and preview origins.

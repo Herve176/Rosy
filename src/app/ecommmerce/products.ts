@@ -8,37 +8,14 @@ export interface SpiritualProduct {
   price?: string;
 }
 
-export const SPIRITUAL_PRODUCTS: SpiritualProduct[] = [
-  {
-    id: 'huile-priere',
-    imageUrl: '/art/huile-priere.svg',
-    name: 'Huile de prière',
-    category: 'Recueillement',
-    description: 'Un article pour accompagner vos temps de prière et de méditation.',
-    icon: '🕊️',
-  },
-  {
-    id: 'bougie-priere',
-    imageUrl: '/art/bougie-priere.svg',
-    name: 'Bougie de prière',
-    category: 'Prière',
-    description: 'Une lumière douce pour créer un espace calme de recueillement.',
-    icon: '🕯️',
-  },
-  {
-    id: 'bracelet-priere',
-    imageUrl: '/art/bracelet-priere.svg',
-    name: 'Bracelet de prière',
-    category: 'Foi au quotidien',
-    description: 'Un rappel discret pour garder un moment de foi dans votre journée.',
-    icon: '📿',
-  },
-  {
-    id: 'carnet-prieres',
-    imageUrl: '/art/carnet-prieres.svg',
-    name: 'Carnet de prières',
-    category: 'Méditation',
-    description: 'Un espace pour noter vos prières, pensées et intentions.',
-    icon: '📖',
-  },
-];
+export interface Article {
+  id: number;
+  user_id: number;
+  name: string;
+  description: string;
+  price: string;
+  image_url: string | null;
+  published_at: string | null;
+  created_at: string;
+  updated_at: string;
+}

@@ -1,71 +1,81 @@
 {
-  "hash": "867aa72b",
-  "configHash": "1ea36311",
+  "hash": "43728e47",
+  "configHash": "3a01f793",
   "lockfileHash": "3439c29b",
-  "browserHash": "06b3fbad",
+  "browserHash": "45621dfb",
   "optimized": {
     "@angular/common/http": {
       "src": "../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
       "file": "@angular_common_http.js",
-      "fileHash": "c04e3828",
+      "fileHash": "ab262748",
       "needsInterop": false
     },
     "@angular/core": {
       "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "ea45c252",
+      "fileHash": "bf003cd9",
       "needsInterop": false
     },
     "@angular/core/rxjs-interop": {
       "src": "../../../../../../node_modules/@angular/core/fesm2022/rxjs-interop.mjs",
       "file": "@angular_core_rxjs-interop.js",
-      "fileHash": "126a5dd5",
+      "fileHash": "5a868531",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "33ccb8be",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "83282789",
+      "fileHash": "14ee5b34",
       "needsInterop": false
     },
     "@angular/platform-server/init": {
       "src": "../../../../../../node_modules/@angular/platform-server/fesm2022/init.mjs",
       "file": "@angular_platform-server_init.js",
-      "fileHash": "178dc3b6",
+      "fileHash": "97ef162b",
       "needsInterop": false
     },
     "@angular/router": {
       "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
       "file": "@angular_router.js",
-      "fileHash": "cdf829f9",
+      "fileHash": "b9cdc2d4",
       "needsInterop": false
     },
     "@angular/ssr": {
       "src": "../../../../../../node_modules/@angular/ssr/fesm2022/ssr.mjs",
       "file": "@angular_ssr.js",
-      "fileHash": "89faa14b",
+      "fileHash": "a9d0b31e",
       "needsInterop": false
     },
     "@angular/ssr/node": {
       "src": "../../../../../../node_modules/@angular/ssr/fesm2022/node.mjs",
       "file": "@angular_ssr_node.js",
-      "fileHash": "25db2e89",
+      "fileHash": "c770f6bc",
       "needsInterop": false
     },
     "express": {
       "src": "../../../../../../node_modules/express/index.js",
       "file": "express.js",
-      "fileHash": "26824ad6",
+      "fileHash": "22af7baf",
       "needsInterop": true
     },
     "rxjs": {
       "src": "../../../../../../node_modules/rxjs/dist/cjs/index.js",
       "file": "rxjs.js",
-      "fileHash": "2fcbfbff",
+      "fileHash": "66ed978c",
       "needsInterop": true
     }
   },
   "chunks": {
+    "_platform_location-chunk-BD0mK2jS": {
+      "file": "_platform_location-chunk-BD0mK2jS.js",
+      "isDynamicEntry": false
+    },
     "_resource-chunk-BtzrT0Q8": {
       "file": "_resource-chunk-BtzrT0Q8.js",
       "isDynamicEntry": false
@@ -74,28 +84,32 @@
       "file": "bundled-domino-BARLrWmf.js",
       "isDynamicEntry": false
     },
+    "common-86F2Na-h": {
+      "file": "common-86F2Na-h.js",
+      "isDynamicEntry": false
+    },
     "core-GUXF4fWk": {
       "file": "core-GUXF4fWk.js",
       "isDynamicEntry": false
     },
-    "http-CNyJ3Weh": {
-      "file": "http-CNyJ3Weh.js",
+    "http-kZ8nAtLM": {
+      "file": "http-kZ8nAtLM.js",
       "isDynamicEntry": false
     },
-    "platform-browser-FMqcH0rG": {
-      "file": "platform-browser-FMqcH0rG.js",
+    "platform-browser-DVVwRQWL": {
+      "file": "platform-browser-DVVwRQWL.js",
       "isDynamicEntry": false
     },
     "rolldown-runtime-C7HZzL1F": {
       "file": "rolldown-runtime-C7HZzL1F.js",
       "isDynamicEntry": false
     },
-    "router-j64E-gXL": {
-      "file": "router-j64E-gXL.js",
+    "router-BhCvP8pe": {
+      "file": "router-BhCvP8pe.js",
       "isDynamicEntry": false
     },
-    "ssr-CtE3INel": {
-      "file": "ssr-CtE3INel.js",
+    "ssr-BlDIaQcd": {
+      "file": "ssr-BlDIaQcd.js",
       "isDynamicEntry": false
     },
     "xhr2-BpIBBfsG": {

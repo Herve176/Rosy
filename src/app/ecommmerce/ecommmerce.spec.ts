@@ -37,7 +37,7 @@ describe('Ecommmerce', () => {
   it('handles a blocked catalogue and retries without replacing a valid empty result', () => {
     request().flush('Access denied', { status: 403, statusText: 'Forbidden' });
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelectorAll('article').length).toBe(4);
+    expect(fixture.nativeElement.querySelectorAll('article').length).toBe(0);
     fixture.nativeElement.querySelector('.notice button').click();
     request().flush([]);
     fixture.detectChanges();
@@ -48,14 +48,21 @@ describe('Ecommmerce', () => {
   });
 
   it('searches without accents and clears an empty result', () => {
-    request().flush([{ id: 1, name: 'Huile de prière', description: 'Flacon' }]);
+    request().flush([
+      { id: 1, name: 'Huile de prière', description: 'Flacon', price: '12.50' },
+    ]);
     fixture.detectChanges();
     const search = fixture.nativeElement.querySelector('input');
-    for (const [value, count] of [['priere', 1], ['bougie', 0]]) {
+    for (const [value, count] of [
+      ['priere', 1],
+      ['bougie', 0],
+    ]) {
       search.value = value;
       search.dispatchEvent(new Event('input'));
       fixture.detectChanges();
-      expect(fixture.nativeElement.querySelectorAll('article').length).toBe(count);
+      expect(fixture.nativeElement.querySelectorAll('article').length).toBe(
+        count,
+      );
     }
     fixture.nativeElement.querySelector('.notice button').click();
     fixture.detectChanges();
