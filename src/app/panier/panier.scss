@@ -155,6 +155,12 @@
   font-size: 1.8rem;
 }
 
+.cart-item-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .cart-item-details p {
   margin: 0 0 0.2rem;
   color: #9a7615;

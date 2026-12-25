@@ -41,6 +41,7 @@ export class Ecommmerce implements OnDestroy {
   private readonly route = inject(ActivatedRoute);
   readonly detail = signal(this.route.snapshot.paramMap.get('id'));
   readonly message = signal('');
+  protected readonly activeImage = signal<string | null>(null);
   private request?: Subscription;
 
   constructor() {
@@ -57,6 +58,7 @@ export class Ecommmerce implements OnDestroy {
   protected refresh(): void {
     this.request?.unsubscribe();
     this.products.set([]);
+    this.activeImage.set(null);
     this.state.set('loading');
     const id = this.detail();
     if (
@@ -81,6 +83,11 @@ export class Ecommmerce implements OnDestroy {
       },
     });
   }
+
+  protected selectImage(url: string): void {
+    this.activeImage.set(url);
+  }
+
   protected readonly cart = inject(CartService);
   protected readonly addedProductId = signal<string | null>(null);
   private feedbackTimer: ReturnType<typeof setTimeout> | undefined;

@@ -5,7 +5,17 @@ export interface SpiritualProduct {
   description: string;
   icon: string;
   imageUrl?: string;
+  imageThumbnailUrl?: string;
+  images?: ProductImage[];
   price?: string;
+}
+
+export interface ProductImage {
+  id: number;
+  url: string;
+  thumbnail_url: string;
+  is_primary: boolean;
+  sort_order: number;
 }
 
 export interface Article {
@@ -15,6 +25,7 @@ export interface Article {
   description: string;
   price: string;
   image_url: string | null;
+  images?: ProductImage[];
   published_at: string | null;
   created_at: string;
   updated_at: string;

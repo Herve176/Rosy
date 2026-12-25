@@ -20,7 +20,7 @@ describe('Product detail', () => {
     });
   });
   afterEach(() => TestBed.inject(HttpTestingController).verify());
-  it('loads one public product by id and handles a missing image and a new id', async () => {
+  it('shows the public product gallery and handles a missing product', async () => {
     const page = await RouterTestingHarness.create('/ecommerce/1');
     const http = TestBed.inject(HttpTestingController);
     http.expectOne({ method: 'GET', url: API_URL + '/articles/1' }).flush({
@@ -29,12 +29,41 @@ describe('Product detail', () => {
       description: 'Test',
       price: '29.99',
       image_url: null,
+      images: [
+        {
+          id: 4,
+          url: 'https://rosy.douxtelecom.com/api/images/products/front.webp',
+          thumbnail_url:
+            'https://rosy.douxtelecom.com/api/images/products/front-thumb.webp',
+          is_primary: true,
+          sort_order: 0,
+        },
+        {
+          id: 5,
+          url: 'https://rosy.douxtelecom.com/api/images/products/back.webp',
+          thumbnail_url:
+            'https://rosy.douxtelecom.com/api/images/products/back-thumb.webp',
+          is_primary: false,
+          sort_order: 1,
+        },
+      ],
     });
     page.detectChanges();
     expect(page.routeNativeElement?.textContent).toContain('29,99');
     expect(
-      page.routeNativeElement?.querySelector('.product-art span'),
+      page.routeNativeElement?.querySelector('.product-art > span'),
     ).toBeTruthy();
+    const mainImage = page.routeNativeElement?.querySelector(
+      '.product-art img',
+    ) as HTMLImageElement;
+    expect(mainImage.src).toContain('/front.webp');
+    const thumbnails = page.routeNativeElement?.querySelectorAll(
+      '.gallery-thumbnails button',
+    );
+    expect(thumbnails).toHaveLength(2);
+    thumbnails?.[1].dispatchEvent(new Event('click'));
+    page.detectChanges();
+    expect(mainImage.src).toContain('/back.webp');
     await page.navigateByUrl('/ecommerce/2');
     http
       .expectOne(API_URL + '/articles/2')

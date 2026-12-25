@@ -66,18 +66,54 @@
       <div class="product-grid">
         @for (product of results(); track product.id) {
         <article class="product-card">
-          <div class="product-art" aria-hidden="true">
-            <span>{{ product.icon }}</span>
-            @if (product.imageUrl) {
+          @if(detail()){
+          <div class="product-gallery">
+            <div class="product-art">
+              <span aria-hidden="true">{{ product.icon }}</span>
+              @if (activeImage() || product.imageUrl) {
+              <img
+                [src]="activeImage() || product.imageUrl"
+                [alt]="product.name"
+                loading="eager"
+                referrerpolicy="no-referrer"
+                (error)="$any($event.target).hidden = true"
+              />
+              }
+            </div>
+            @if(product.images?.length){
+            <div class="gallery-thumbnails" aria-label="Images du produit">
+              @for(image of product.images; track image.id; let i = $index){
+              <button
+                type="button"
+                [attr.aria-label]="'Afficher l’image ' + (i + 1) + ' de ' + product.name"
+                [attr.aria-pressed]="(activeImage() || product.imageUrl) === image.url"
+                (click)="selectImage(image.url)"
+              >
+                <img
+                  [src]="image.thumbnail_url"
+                  [alt]="product.name + ', vue ' + (i + 1)"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+              </button>
+              }
+            </div>
+            }
+          </div>
+          } @else {
+          <div class="product-art">
+            <span aria-hidden="true">{{ product.icon }}</span>
+            @if (product.imageThumbnailUrl || product.imageUrl) {
             <img
-              [src]="product.imageUrl"
-              alt=""
+              [src]="product.imageThumbnailUrl || product.imageUrl"
+              [alt]="product.name"
               loading="lazy"
               referrerpolicy="no-referrer"
               (error)="$any($event.target).hidden = true"
             />
             }
           </div>
+          }
           <div class="product-info">
             <p class="product-category">{{ product.category }}</p>
             @if(detail()){

@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { map } from 'rxjs';
-import { Article, SpiritualProduct } from './products';
+import { Article, ProductImage, SpiritualProduct } from './products';
 
 import { environment } from '../../environments/environment';
 export const API_URL = environment.apiUrl;
@@ -10,7 +10,15 @@ function imageUrl(value: unknown): string | undefined {
   if (typeof value !== 'string' || !value.trim()) return;
   try {
     const url = new URL(value, API_URL);
-    if (url.protocol === 'https:') return url.href;
+    const api = new URL(API_URL);
+    const localHttp =
+      api.protocol === 'http:' &&
+      ['localhost', '127.0.0.1', '[::1]'].includes(api.hostname);
+    if (
+      url.protocol === 'https:' ||
+      (localHttp && url.origin === api.origin)
+    )
+      return url.href;
   } catch {
     // Use the illustration when an image address is invalid.
   }
@@ -33,13 +41,36 @@ function product(article: Article): SpiritualProduct {
     !/^\d+(\.\d{1,2})?$/.test(article.price)
   )
     throw new Error('Invalid article');
+  const images = Array.isArray(article.images)
+    ? article.images
+        .filter(
+          (image): image is ProductImage =>
+            Number.isSafeInteger(image?.id) &&
+            image.id > 0 &&
+            typeof image.is_primary === 'boolean' &&
+            Number.isSafeInteger(image.sort_order),
+        )
+        .map((image) => ({
+          ...image,
+          url: imageUrl(image.url),
+          thumbnail_url: imageUrl(image.thumbnail_url),
+        }))
+        .filter(
+          (image): image is ProductImage =>
+            !!image.url && !!image.thumbnail_url,
+        )
+        .sort((a, b) => a.sort_order - b.sort_order)
+    : [];
+  const primary = images.find((image) => image.is_primary);
   return {
     id: String(article.id),
     name: article.name.trim(),
     description: article.description,
     category: 'Boutique Rosy',
     icon: '✧',
-    imageUrl: imageUrl(article.image_url),
+    imageUrl: primary?.url ?? imageUrl(article.image_url),
+    imageThumbnailUrl: primary?.thumbnail_url,
+    images,
     price: formatter.format(Number(article.price)),
   };
 }

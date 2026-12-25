@@ -32,7 +32,8 @@
             {{ item.product.icon }} @if (item.product.imageUrl) {
             <img
               [src]="item.product.imageUrl"
-              alt=""
+              [alt]="item.product.name"
+              loading="lazy"
               referrerpolicy="no-referrer"
               (error)="$any($event.target).hidden = true"
             />

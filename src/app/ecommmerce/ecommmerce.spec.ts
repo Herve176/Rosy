@@ -100,4 +100,36 @@ describe('Ecommmerce', () => {
     expect(TestBed.inject(CartService).itemCount()).toBe(1);
     expect(button.textContent).toContain('Ajouté au panier');
   });
+
+  it('renders the primary thumbnail and keeps the full image in the cart', () => {
+    fixture.detectChanges();
+    request().flush([
+      {
+        id: 8,
+        name: 'Bougie',
+        description: 'Cire',
+        price: '10.00',
+        image_url: 'https://rosy.douxtelecom.com/products/full.webp',
+        images: [
+          {
+            id: 3,
+            url: 'https://rosy.douxtelecom.com/api/images/products/full.webp',
+            thumbnail_url:
+              'https://rosy.douxtelecom.com/api/images/products/thumb.webp',
+            is_primary: true,
+            sort_order: 0,
+          },
+        ],
+      },
+    ]);
+    fixture.detectChanges();
+    const image = fixture.nativeElement.querySelector(
+      '.product-art img',
+    ) as HTMLImageElement;
+    expect(image.src).toContain('/thumb.webp');
+    fixture.nativeElement.querySelector('.product-link').click();
+    expect(TestBed.inject(CartService).items()[0].product.imageUrl).toContain(
+      '/full.webp',
+    );
+  });
 });
