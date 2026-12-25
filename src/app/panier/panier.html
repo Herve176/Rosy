@@ -15,67 +15,89 @@
     <h1>Mon panier</h1>
 
     @if (cart.itemCount() === 0) {
-      <section class="cart-empty">
-        <span aria-hidden="true">🛍️</span>
-        <h2>Votre panier est vide</h2>
-        <p>Parcourez la boutique et ajoutez les articles qui vous intéressent.</p>
-        <a class="cart-primary-link" routerLink="/ecommerce">Découvrir la boutique</a>
-      </section>
+    <section class="cart-empty">
+      <span aria-hidden="true">🛍️</span>
+      <h2>Votre panier est vide</h2>
+      <p>Parcourez la boutique et ajoutez les articles qui vous intéressent.</p>
+      <a class="cart-primary-link" routerLink="/ecommerce"
+        >Découvrir la boutique</a
+      >
+    </section>
     } @else {
-      <div class="cart-layout">
-        <section class="cart-items" aria-label="Articles dans votre panier">
-          @for (item of cart.items(); track item.product.id) {
-            <article class="cart-item">
-              <div class="cart-item-icon" aria-hidden="true">{{ item.product.icon }}</div>
-              <div class="cart-item-details">
-                <p>{{ item.product.category }}</p>
-                <h2>{{ item.product.name }}</h2>
-                <span>Prix communiqué sur demande</span>
-              </div>
-              <div class="quantity-control" [attr.aria-label]="'Quantité de ' + item.product.name">
-                <button
-                  type="button"
-                  (click)="cart.decreaseProduct(item.product.id)"
-                  [attr.aria-label]="'Retirer une unité de ' + item.product.name"
-                >
-                  −
-                </button>
-                <span aria-live="polite">{{ item.quantity }}</span>
-                <button
-                  type="button"
-                  (click)="cart.addProduct(item.product)"
-                  [attr.aria-label]="'Ajouter une unité de ' + item.product.name"
-                >
-                  +
-                </button>
-              </div>
-              <button
-                class="remove-item"
-                type="button"
-                (click)="cart.removeProduct(item.product.id)"
-                [attr.aria-label]="'Supprimer ' + item.product.name + ' du panier'"
-              >
-                Supprimer
-              </button>
-            </article>
-          }
-        </section>
+    <div class="cart-layout">
+      <section class="cart-items" aria-label="Articles dans votre panier">
+        @for (item of cart.items(); track item.product.id) {
+        <article class="cart-item">
+          <div class="cart-item-icon" aria-hidden="true">
+            {{ item.product.icon }} @if (item.product.imageUrl) {
+            <img
+              [src]="item.product.imageUrl"
+              alt=""
+              referrerpolicy="no-referrer"
+              (error)="$any($event.target).hidden = true"
+            />
+            }
+          </div>
+          <div class="cart-item-details">
+            <p>{{ item.product.category }}</p>
+            <h2>{{ item.product.name }}</h2>
+            <span>{{ item.product.price ?? 'Prix sur demande' }}</span>
+          </div>
+          <div
+            class="quantity-control"
+            [attr.aria-label]="'Quantité de ' + item.product.name"
+          >
+            <button
+              type="button"
+              (click)="cart.decreaseProduct(item.product.id)"
+              [attr.aria-label]="'Retirer une unité de ' + item.product.name"
+            >
+              −
+            </button>
+            <span aria-live="polite">{{ item.quantity }}</span>
+            <button
+              type="button"
+              (click)="cart.addProduct(item.product)"
+              [attr.aria-label]="'Ajouter une unité de ' + item.product.name"
+            >
+              +
+            </button>
+          </div>
+          <button
+            class="remove-item"
+            type="button"
+            (click)="cart.removeProduct(item.product.id)"
+            [attr.aria-label]="'Supprimer ' + item.product.name + ' du panier'"
+          >
+            Supprimer
+          </button>
+        </article>
+        }
+      </section>
 
-        <aside class="cart-summary">
-          <h2>Votre demande</h2>
-          <p>
-            {{ cart.itemCount() }}
-            {{ cart.itemCount() === 1 ? 'article sélectionné' : 'articles sélectionnés' }}
-          </p>
-          <p class="summary-note">
-            Les prix et disponibilités seront confirmés avec vous avant toute commande.
-          </p>
-          <a class="cart-primary-link" [href]="orderUrl()" target="_blank" rel="noopener noreferrer">
-            Demander les détails sur WhatsApp
-          </a>
-          <a class="continue-link" routerLink="/ecommerce">Continuer mes achats</a>
-        </aside>
-      </div>
+      <aside class="cart-summary">
+        <h2>Votre demande</h2>
+        <p>
+          {{ cart.itemCount() }} {{ cart.itemCount() === 1 ? 'article
+          sélectionné' : 'articles sélectionnés' }}
+        </p>
+        <p class="summary-note">
+          Envoyez votre sélection sur WhatsApp pour confirmer les prix et les
+          disponibilités. Cette demande est sans engagement.
+        </p>
+        <a
+          class="cart-primary-link"
+          [href]="orderUrl()"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Continuer sur WhatsApp ↗
+        </a>
+        <a class="continue-link" routerLink="/ecommerce"
+          >Continuer mes achats</a
+        >
+      </aside>
+    </div>
     }
   </main>
 </div>

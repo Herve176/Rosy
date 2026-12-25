@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 310">
+<defs>
+<linearGradient id="gold"><stop stop-color="#976022"/><stop offset=".4" stop-color="#ffe2a1"/><stop offset="1" stop-color="#a9732d"/></linearGradient>
+<linearGradient id="amber"><stop stop-color="#492716"/><stop offset=".23" stop-color="#b66a31"/><stop offset=".5" stop-color="#813e16"/><stop offset="1" stop-color="#351707"/></linearGradient>
+<linearGradient id="wax"><stop stop-color="#e4bc94"/><stop offset=".3" stop-color="#fffbed"/><stop offset="1" stop-color="#cd9b72"/></linearGradient>
+</defs>
+<rect width="400" height="310" fill="#f5dfd0"/>
+<path d="M86 310V142a114 114 0 0 1 228 0v168" fill="#edc4ae"/>
+<circle cx="200" cy="142" r="102" fill="none" stroke="#fff9dc"/>
+<path d="M0 221H400V310H0Z" fill="#f5dfd0"/>
+<ellipse cx="210" cy="251" rx="88" ry="9" fill="#70492a" opacity=".14"/>
+<path d="M200 108Q170 99 202 47Q205 67 216 82Q222 100 200 108" fill="#da812e"/>
+<path d="M200 104Q190 98 201 78Q213 98 200 104" fill="#fff6bb"/>
+<rect x="141" y="122" height="128" width="118" fill="url(#wax)" rx="12"/>
+<ellipse cx="200" cy="124" rx="59" ry="12" fill="#fffbed"/>
+<path d="M200 124v-22" stroke="#5d4228" stroke-width="3"/>
+<path d="M200 158v64m-21-46h42" stroke="#bc904a" stroke-width="5"/>
+</svg>

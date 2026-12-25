@@ -7,13 +7,16 @@ export const routes: Routes = [
   {
     path: '',
     component: Home,
+    title: 'Prophétesse Rosy | Prières et rencontres',
   },
   {
     path: 'ecommerce',
     component: Ecommmerce,
+    title: 'La boutique | Prophétesse Rosy',
   },
   {
     path: 'panier',
     component: Panier,
+    title: 'Mon panier | Prophétesse Rosy',
   },
 ];

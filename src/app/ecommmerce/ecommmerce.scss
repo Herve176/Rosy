@@ -69,15 +69,15 @@
 }
 
 .shop-intro {
-  max-width: 760px;
+  background: linear-gradient(110deg,#f6efde,#fffaf1,#f6efde);
   margin: 0 auto;
-  padding: clamp(4rem, 10vw, 7.5rem) 1.5rem 4rem;
+  padding: clamp(2rem, 5vw, 4rem) 1rem;
   text-align: center;
 }
 
 .eyebrow {
   margin: 0 0 0.9rem;
-  color: #9a7615;
+  color: #826014;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.22em;
@@ -97,7 +97,7 @@
 }
 
 .shop-intro h1 span {
-  color: #9a7615;
+  color: #826014;
 }
 
 .intro-copy {
@@ -111,7 +111,7 @@
 .catalogue {
   width: min(1120px, calc(100% - 3rem));
   margin: 0 auto;
-  padding: 0 0 5.5rem;
+  padding: 2rem 0 4rem;
 }
 
 .catalogue-heading {
@@ -131,12 +131,6 @@
   font-size: 2rem;
 }
 
-.catalogue-note {
-  margin: 0 0 0.35rem;
-  color: #68686b;
-  font-size: 0.85rem;
-}
-
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -153,16 +147,16 @@
 .product-art {
   position: relative;
   display: grid;
-  min-height: 205px;
+  aspect-ratio: 400 / 310;
   place-items: center;
   overflow: hidden;
   background: #fbf8ee;
 }
 
 .product-art > span:first-child {
-  z-index: 1;
+  z-index: 0;
   font-size: 4.25rem;
-  filter: drop-shadow(0 8px 18px rgba(212, 175, 55, 0.2));
+  color:#946d29; filter: drop-shadow(0 8px 18px rgba(212, 175, 55, 0.2));
 }
 
 .product-info {
@@ -171,7 +165,7 @@
 
 .product-category {
   margin: 0 0 0.45rem;
-  color: #9a7615;
+  color: #826014;
   font-size: 0.67rem;
   font-weight: 700;
   letter-spacing: 0.13em;
@@ -191,51 +185,6 @@
   color: #68686b;
   font-size: 0.87rem;
   line-height: 1.65;
-}
-
-.shop-contact {
-  padding: 3.5rem 1.5rem;
-  border-top: 1px solid rgba(212, 175, 55, 0.35);
-  background: #1c1c1e;
-  color: #fff;
-  text-align: center;
-}
-
-.contact-symbol {
-  color: #f5e18b;
-  font-size: 1.5rem;
-}
-
-.shop-contact h2 {
-  margin: 0.5rem 0;
-  font-size: 2rem;
-}
-
-.shop-contact p {
-  margin: 0 0 1.5rem;
-  color: #e2e2e3;
-}
-
-.shop-contact a {
-  display: inline-block;
-  padding: 0.8rem 1.25rem;
-  border: 1px solid #d4af37;
-  border-radius: 2rem;
-  background: #d4af37;
-  color: #1c1c1e;
-  font-size: 0.88rem;
-  text-decoration: none;
-}
-
-.shop-footer {
-  border-top: 1px solid rgba(212, 175, 55, 0.35);
-  border-bottom: 0;
-  color: #e2e2e3;
-  font-size: 0.8rem;
-}
-
-.shop-footer p {
-  margin: 0;
 }
 
 @media (max-width: 900px) {
@@ -273,7 +222,4 @@
     grid-template-columns: 1fr;
   }
 
-  .product-art {
-    min-height: 185px;
-  }
 }

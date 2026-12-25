@@ -6,7 +6,7 @@
     </a>
     <nav class="shop-actions" aria-label="Navigation de la boutique">
       <a class="home-link" routerLink="/">Accueil</a>
-      <a class="cart-link" routerLink="/panier" aria-label="Voir le panier">
+      <a class="cart-link" routerLink="/panier" aria-live="polite">
         Panier <span>{{ cart.itemCount() }}</span>
       </a>
     </nav>
@@ -14,51 +14,86 @@
 
   <main>
     <section class="shop-intro">
-      <p class="eyebrow">OBJETS D'ÉLÉVATION</p>
-      <h1>Des objets pour <span>nourrir votre foi</span></h1>
+      <p class="eyebrow">LA BOUTIQUE ROSY</p>
+      <h1>Objets de <span>prière</span></h1>
       <p class="intro-copy">
-        Découvrez une sélection d'articles pour accompagner vos moments de prière,
-        de méditation et de recueillement.
+        Découvrez une sélection d'articles pour accompagner vos moments de
+        prière, de méditation et de recueillement.
       </p>
     </section>
 
     <section class="catalogue" aria-labelledby="catalogue-title">
       <div class="catalogue-heading">
         <div>
-          <p class="eyebrow">LA BOUTIQUE</p>
+          <p class="eyebrow">COLLECTION</p>
           <h2 id="catalogue-title">Notre sélection</h2>
         </div>
-        <p class="catalogue-note">Prix et disponibilités sur demande</p>
+        <input
+          type="search"
+          aria-label="Rechercher un article"
+          placeholder="Rechercher un article…"
+          [value]="query()"
+          (input)="query.set($any($event.target).value)"
+        />
       </div>
 
+      <div role="status">
+        @if (state() === 'loading') {
+        <p class="notice">Chargement de la collection…</p>
+        } @else if (state() === 'offline') {
+        <p class="notice">
+          Catalogue en ligne indisponible. Voici notre sélection indicative.
+          <button type="button" (click)="refresh()">Réessayer</button>
+        </p>
+        } @else if (!products().length) {
+        <p class="notice">Aucun article disponible pour le moment.</p>
+        } @if (products().length && !results().length) {
+        <p class="notice">
+          Aucun résultat.
+          <button (click)="query.set('')">Effacer la recherche</button>
+        </p>
+        }
+      </div>
       <div class="product-grid">
-        @for (product of products; track product.id) {
-          <article class="product-card">
-            <div class="product-art" [class]="product.artClass" aria-hidden="true">
-              <span>{{ product.icon }}</span>
-              <span class="art-caption">{{ product.category }}</span>
-            </div>
-            <div class="product-info">
-              <p class="product-category">{{ product.category }}</p>
-              <h3>{{ product.name }}</h3>
-              <p class="product-description">{{ product.description }}</p>
-              <button
-                class="product-link"
-                type="button"
-                [class.is-added]="addedProductId() === product.id"
-                (click)="addToCart(product)"
-                [attr.aria-label]="
+        @for (product of results(); track product.id) {
+        <article class="product-card">
+          <div class="product-art" aria-hidden="true">
+            <span>{{ product.icon }}</span>
+            @if (product.imageUrl) {
+            <img
+              [src]="product.imageUrl"
+              alt=""
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              (error)="$any($event.target).hidden = true"
+            />
+            }
+          </div>
+          <div class="product-info">
+            <p class="product-category">{{ product.category }}</p>
+            <h3>{{ product.name }}</h3>
+            <p class="product-description">{{ product.description }}</p>
+            <strong>{{ product.price ?? 'Prix sur demande' }}</strong>
+            <button
+              class="product-link"
+              type="button"
+              [class.is-added]="addedProductId() === product.id"
+              (click)="addToCart(product)"
+              [attr.aria-label]="
                   (addedProductId() === product.id ? 'Ajouté au panier : ' : 'Ajouter au panier : ') +
                   product.name
                 "
+            >
+              <span
+                >{{ addedProductId() === product.id ? 'Ajouté au panier' :
+                'Ajouter au panier' }}</span
               >
-                <span>{{ addedProductId() === product.id ? 'Ajouté au panier' : 'Ajouter au panier' }}</span>
-                <span class="product-link-icon" aria-hidden="true">
-                  {{ addedProductId() === product.id ? '✓' : '+' }}
-                </span>
-              </button>
-            </div>
-          </article>
+              <span class="product-link-icon" aria-hidden="true">
+                {{ addedProductId() === product.id ? '✓' : '+' }}
+              </span>
+            </button>
+          </div>
+        </article>
         }
       </div>
     </section>
@@ -67,7 +102,12 @@
       <span class="contact-symbol" aria-hidden="true">✧</span>
       <h2>Une question sur un article ?</h2>
       <p>Contactez-nous pour connaître les détails et les disponibilités.</p>
-      <a routerLink="/panier">Voir le panier ({{ cart.itemCount() }})</a>
+      <a
+        href="https://wa.me/393200374288"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Écrire sur WhatsApp</a
+      >
     </section>
   </main>
 
